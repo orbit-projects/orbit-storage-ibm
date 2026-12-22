@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible issue in Orbit Storage IBM.
+body:
+  - type: markdown
+    attributes:
+      value: Do not include HMAC keys, signed headers, object contents, customer data, or raw authenticated requests.
+  - type: input
+    id: versions
+    attributes:
+      label: Adapter and Python versions
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Safe reproduction
+      description: Use fake clients, synthetic bucket names, and synthetic object content.
+    validations:
+      required: true

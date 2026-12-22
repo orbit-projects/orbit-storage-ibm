@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "orbit-storage-ibm"
+version = "0.1.0a1"
+description = "IBM Cloud Object Storage adapter for Orbit Storage."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Orbit Contributors" }]
+keywords = ["ibm-cloud", "object-storage", "cos", "s3-compatible"]
+dependencies = [
+  "aiobotocore>=3.8,<4",
+  "orbit-storage>=0.1.0a1,<0.2",
+  "orbit-storage-s3>=0.1.0a1,<0.2",
+  "pydantic>=2.9,<3",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Source = "https://github.com/orbit-projects/orbit-storage-ibm"
+Issues = "https://github.com/orbit-projects/orbit-storage-ibm/issues"
+Documentation = "https://github.com/orbit-projects/orbit-storage-ibm/tree/main/docs"
+Security = "https://github.com/orbit-projects/orbit-storage-ibm/security/policy"
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2,<2",
+  "mypy>=1.13,<2",
+  "pip-audit>=2.9,<3",
+  "pytest>=8,<10",
+  "pytest-asyncio>=0.24,<2",
+  "pytest-cov>=5,<8",
+  "ruff>=0.8,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orbit_storage_ibm"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.github", "/orbit-storage", "/orbit-storage-s3", "/scripts", "/tests"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["orbit_storage_ibm"]

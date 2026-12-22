@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to Orbit Storage IBM are documented here.
+
+## [0.1.0a1] - Unreleased
+
+### Added
+
+- Added IBM COS endpoint, region, bucket, and HMAC configuration with Pydantic validation.
+- Added a thin `ObjectStore` adapter composed over `orbit-storage-s3` so transfer behavior has one
+  implementation.
+- Added deterministic adapter tests, CI, package-content checks, security guidance, and an
+  architecture decision record.
