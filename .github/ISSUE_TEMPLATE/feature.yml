@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a scoped IBM adapter improvement.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and use case
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Proposed behavior and ownership
+      description: Explain IBM assumptions and whether the change belongs in the shared contract, S3 adapter, or IBM adapter.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Data handling
+      options:
+        - label: This request contains no credentials, object contents, or customer data.
+          required: true
