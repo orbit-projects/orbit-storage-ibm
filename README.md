@@ -8,6 +8,7 @@ IBM endpoint, signing region, bucket, and credential configuration.
 
 **Status:** unpublished alpha. The default suite uses deterministic fake clients. No live IBM
 account, credentials, hosted environment, production support, or release readiness is implied.
+The adapter supports Python 3.11 through 3.14; review the [changelog](CHANGELOG.md) when upgrading.
 
 ## Install and configure
 

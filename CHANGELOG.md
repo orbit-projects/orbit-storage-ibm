@@ -11,3 +11,4 @@ All notable changes to Orbit Storage IBM are documented here.
   implementation.
 - Added deterministic adapter tests, CI, package-content checks, security guidance, and an
   architecture decision record.
+- Documented the supported Python 3.11–3.14 range.
