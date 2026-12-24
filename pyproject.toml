@@ -14,7 +14,7 @@ authors = [{ name = "Orbit Contributors" }]
 keywords = ["ibm-cloud", "object-storage", "cos", "s3-compatible"]
 dependencies = [
   "aiobotocore>=3.8,<4",
-  "orbit-storage>=0.1.0a1,<0.2",
+  "orbit-projects-storage>=0.1.0a1,<0.2",
   "orbit-storage-s3>=0.1.0a1,<0.2",
   "pydantic>=2.9,<3",
 ]

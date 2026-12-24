@@ -6,6 +6,9 @@ Object Storage bucket using the IBM S3-compatible endpoint and HMAC credentials.
 operations, multipart upload, streamed reads, pagination, and normalized errors. This adapter owns
 IBM endpoint, signing region, bucket, and credential configuration.
 
+The contract distribution is `orbit-projects-storage`, built from the `orbit-storage` repository;
+its Python imports remain under `orbit_storage`.
+
 **Status:** unpublished alpha. The default suite uses deterministic fake clients. No live IBM
 account, credentials, hosted environment, production support, or release readiness is implied.
 The adapter supports Python 3.11 through 3.14; review the [changelog](CHANGELOG.md) when upgrading.
