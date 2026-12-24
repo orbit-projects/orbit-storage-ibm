@@ -13,7 +13,8 @@ The adapter supports Python 3.11 through 3.14; review the [changelog](CHANGELOG.
 ## Install and configure
 
 ```bash
-python -m pip install orbit-storage orbit-storage-s3 orbit-storage-ibm
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-storage -e ./orbit-storage-s3 -e ./orbit-storage-ibm
 ```
 
 Create an IBM COS service credential with HMAC enabled and grant its service ID only the required
