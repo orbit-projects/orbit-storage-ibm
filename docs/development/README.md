@@ -24,6 +24,30 @@ services. They establish adapter configuration and composition behavior, not IBM
 regional endpoint correctness, account compatibility, or service availability. Keep live tests
 opt-in and use a dedicated non-production bucket with synthetic content.
 
+## Release readiness
+
+Before publishing a release, review this evidence for the exact source revision and dependency set:
+
+- Require the hosted Python 3.11–3.14 matrix, dependency audit, wheel/sdist build, and package
+  inspection script to pass on the release commit. Verify the built artifacts contain the expected
+  modules and metadata; editable checkout results alone do not validate packaging.
+- Check the supported `orbit-storage-s3` and `aiobotocore` ranges together. This adapter delegates
+  object operations, multipart handling, streaming, pagination, and normalized errors to the S3
+  package, so retain compatibility evidence for both packages and avoid claiming independent S3
+  behavior here.
+- Preserve deterministic coverage for endpoint and signing-region validation, HMAC credential
+  injection/redaction, dependency composition, client ownership, and delegated object-store
+  behavior. These tests do not verify IBM IAM, regional endpoint availability, or IBM COS account
+  differences.
+- Review least-privilege bucket/object actions and ensure HMAC secrets are injected from a secret
+  manager. Confirm the HTTPS endpoint and signing region match the target bucket. Bucket creation,
+  OAuth API-key flows, retention, versioning, and IAM policy provisioning are outside this adapter.
+- Verify README and operations docs distinguish fake-backed checks from IBM service evidence and
+  do not imply a live account or stable API. The package remains unpublished alpha unless release
+  metadata is deliberately changed.
+- If optional live validation is performed, use a dedicated non-production bucket, synthetic data,
+  and credentials scoped to that bucket. Never use production storage for release testing.
+
 ## Change expectations
 
 Keep S3-compatible upload, read, pagination, and error behavior in `orbit-storage-s3`. Test IBM
