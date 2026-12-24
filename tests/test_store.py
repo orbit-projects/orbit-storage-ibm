@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Mapping
 from typing import Any
 
@@ -30,8 +31,12 @@ ENDPOINT = "https://s3.us-south.cloud-object-storage.appdomain.cloud"
 class FakeBody:
     """One-chunk fake response body with explicit asynchronous cleanup."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self, *, gate: asyncio.Event | None = None, started: asyncio.Event | None = None
+    ) -> None:
         self.chunks = [b"payload", b""]
+        self.gate = gate
+        self.started = started
         self.closed = False
 
     async def __aenter__(self) -> FakeBody:
@@ -44,6 +49,10 @@ class FakeBody:
 
     async def read(self, amount: int = -1) -> bytes:
         """Return the next fake response chunk."""
+        if self.started is not None:
+            self.started.set()
+        if self.gate is not None:
+            await self.gate.wait()
         return self.chunks.pop(0)
 
 
@@ -164,6 +173,27 @@ async def test_hmac_credentials_endpoint_and_store_calls_are_delegated() -> None
     ]
     assert client.calls[-1][1]["MaxKeys"] == 23
     assert client.calls[-1][1]["ContinuationToken"] == "opaque"
+
+
+@pytest.mark.asyncio
+async def test_cancelled_download_closes_body_and_releases_store_resources() -> None:
+    gate, started = asyncio.Event(), asyncio.Event()
+    client = FakeClient()
+    client.body = FakeBody(gate=gate, started=started)
+    session = FakeSession(client)
+    store = IBMObjectStore(make_config(), session_factory=lambda: session)
+
+    downloaded = await store.get("report.txt")
+    assert downloaded is not None
+    read = asyncio.create_task(downloaded.body.__anext__())
+    await asyncio.wait_for(started.wait(), timeout=1)
+    read.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await read
+
+    assert client.body.closed
+    await store.aclose()
+    assert session.context.closed
 
 
 @pytest.mark.asyncio
