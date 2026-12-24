@@ -6,6 +6,8 @@ All notable changes to Orbit Storage IBM are documented here.
 
 ### Added
 
+- Install the built wheel and source distribution into isolated targets and import the installed
+  package in CI.
 - Added IBM COS endpoint, region, bucket, and HMAC configuration with Pydantic validation.
 - Added a thin `ObjectStore` adapter composed over `orbit-storage-s3` so transfer behavior has one
   implementation.

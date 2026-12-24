@@ -53,4 +53,6 @@ Before publishing a release, review this evidence for the exact source revision 
 Keep S3-compatible upload, read, pagination, and error behavior in `orbit-storage-s3`. Test IBM
 configuration and HMAC injection locally with fakes. If a change requires different provider
 semantics, document the contract gap and update the ADR before adding a second implementation.
-Include package build and artifact inspection in release changes.
+CI builds and inspects both archives, then installs each into a separate temporary target without
+resolving dependencies and verifies imports from both. Include package build and artifact
+inspection in release changes.

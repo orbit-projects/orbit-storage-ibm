@@ -51,3 +51,10 @@ jobs:
       - run: python -m pip_audit --skip-editable --progress-spinner off
       - run: python -m build
       - run: python scripts/check_package.py dist
+      - name: Install and import built archives
+        run: |
+          python -m pip install --no-deps --target "$RUNNER_TEMP/orbit-storage-ibm-wheel" dist/*.whl
+          python -m pip install --no-deps --target "$RUNNER_TEMP/orbit-storage-ibm-sdist" dist/*.tar.gz
+          cd "$RUNNER_TEMP"
+          PYTHONPATH="$RUNNER_TEMP/orbit-storage-ibm-wheel" python -c 'import os; from pathlib import Path; import orbit_storage_ibm; assert Path(orbit_storage_ibm.__file__).resolve().is_relative_to(Path(os.environ["PYTHONPATH"]).resolve())'
+          PYTHONPATH="$RUNNER_TEMP/orbit-storage-ibm-sdist" python -c 'import os; from pathlib import Path; import orbit_storage_ibm; assert Path(orbit_storage_ibm.__file__).resolve().is_relative_to(Path(os.environ["PYTHONPATH"]).resolve())'
