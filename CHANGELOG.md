@@ -4,6 +4,11 @@ All notable changes to Orbit Storage IBM are documented here.
 
 ## [0.1.0a1] - Unreleased
 
+### Changed
+
+- Depend on the collision-free `orbit-projects-storage` distribution; Python imports remain
+  `orbit_storage`.
+
 ### Added
 
 - Install the built wheel and source distribution into isolated targets and import the installed
