@@ -8,6 +8,7 @@ All notable changes to Orbit Storage IBM are documented here.
 
 - Depend on the collision-free `orbit-projects-storage` distribution; Python imports remain
   `orbit_storage`.
+- Document that store shutdown inherits S3 adapter draining and download-stream cleanup.
 
 ### Added
 

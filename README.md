@@ -58,8 +58,9 @@ operations are not exposed by `orbit-storage.ObjectStore`.
 All five `ObjectStore` operations delegate to `orbit-storage-s3`. The IBM adapter does not fork
 its transfer or response-handling implementation. Stream uploads use the delegated adapter's
 bounded multipart buffering and incomplete-upload abort behavior. Downloads are streamed and must
-be closed by the caller using `async with`. The adapter closes the shared SDK client when
-`aclose()` is called; close does not add a separate in-flight request drain policy.
+be closed by the caller using `async with`. The adapter delegates shutdown to `orbit-storage-s3`.
+Closing the store rejects new operations, closes open download streams, and waits for admitted
+operations before closing the shared SDK client.
 
 Consult [architecture](docs/architecture/overview.md), [operations](docs/operations/README.md),
 [security](docs/security/overview.md), and [development](docs/development/README.md) before
