@@ -1,10 +1,10 @@
 # Development
 
-Use Python 3.11–3.14. Install the `orbit-storage` contract and `orbit-storage-s3` sibling
-checkout before installing this project:
+Use Python 3.11–3.14. Provide the storage contract and S3 adapter dependencies in the development
+environment, then install this package's development dependencies:
 
 ```bash
-python -m pip install -e ../orbit-storage -e ../orbit-storage-s3 -e '.[dev]'
+python -m pip install -e '.[dev]'
 ```
 
 Run the default fake-backed checks from this repository:

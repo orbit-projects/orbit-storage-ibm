@@ -17,10 +17,8 @@ The adapter supports Python 3.11 through 3.14; review the [changelog](CHANGELOG.
 
 ## Install and configure
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-storage -e ./orbit-storage-s3 -e ./orbit-storage-ibm
-```
+Make the storage contract and S3 adapter available alongside this package. Installation commands
+will be documented when a supported distribution is available.
 
 Create an IBM COS service credential with HMAC enabled and grant its service ID only the required
 bucket and object actions. Provide the access and secret key with Pydantic `SecretStr`, or inject
@@ -77,7 +75,7 @@ service-side requirements and operation support.
 ## Development checks
 
 ```bash
-python -m pip install -e ../orbit-storage -e ../orbit-storage-s3 -e '.[dev]'
+python -m pip install -e '.[dev]'
 pytest --cov=orbit_storage_ibm --cov-report=term-missing
 ruff check src tests scripts
 ruff format --check src tests scripts
