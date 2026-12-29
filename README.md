@@ -9,10 +9,10 @@ IBM endpoint, signing region, bucket, and credential configuration.
 The contract distribution is `orbit-projects-storage`, built from the `orbit-storage` repository;
 its Python imports remain under `orbit_storage`.
 
-**Status:** unpublished alpha. The default suite uses deterministic fake clients. An opt-in
-integration test exercises a configured IBM COS bucket with real HMAC credentials; see the
-[development guide](docs/development/README.md). No live account or release-readiness claim is
-made unless that test is run against the intended service.
+**Stability:** Alpha; the public API may change. Default tests use deterministic client doubles. An
+opt-in integration test exercises a configured IBM COS bucket with real HMAC credentials; see the
+[development guide](docs/development/README.md). Run it against the intended service before making
+provider behavior claims.
 The adapter supports Python 3.11 through 3.14; review the [changelog](CHANGELOG.md) when upgrading.
 
 ## Install and configure

@@ -1,7 +1,7 @@
 # Development
 
-Use Python 3.11–3.14. Provide the storage contract and S3 adapter dependencies in the development
-environment, then install this package's development dependencies:
+Use Python 3.11–3.14. Make the storage contract and S3 adapter available from the package sources
+configured for development, then install this package's development dependencies:
 
 ```bash
 python -m pip install -e '.[dev]'
@@ -54,7 +54,7 @@ Before publishing a release, review this evidence for the exact source revision 
 
 - Require the hosted Python 3.11–3.14 matrix, dependency audit, wheel/sdist build, and package
   inspection script to pass on the release commit. Verify the built artifacts contain the expected
-  modules and metadata; editable checkout results alone do not validate packaging.
+  modules and metadata; a local development install does not validate packaging.
 - Check the supported `orbit-storage-s3` and `aiobotocore` ranges together. This adapter delegates
   object operations, multipart handling, streaming, pagination, and normalized errors to the S3
   package, so retain compatibility evidence for both packages and avoid claiming independent S3
@@ -66,9 +66,8 @@ Before publishing a release, review this evidence for the exact source revision 
 - Review least-privilege bucket/object actions and ensure HMAC secrets are injected from a secret
   manager. Confirm the HTTPS endpoint and signing region match the target bucket. Bucket creation,
   OAuth API-key flows, retention, versioning, and IAM policy provisioning are outside this adapter.
-- Verify README and operations docs distinguish fake-backed checks from IBM service evidence and
-  do not imply a live account or stable API. The package remains unpublished alpha unless release
-  metadata is deliberately changed.
+- Verify README and operations docs distinguish deterministic unit checks from IBM service evidence
+  and do not imply a live account or stable API.
 - If optional live validation is performed, use a dedicated non-production bucket, synthetic data,
   and credentials scoped to that bucket. Never use production storage for release testing.
 
