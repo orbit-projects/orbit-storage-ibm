@@ -9,16 +9,16 @@ IBM endpoint, signing region, bucket, and credential configuration.
 The contract distribution is `orbit-projects-storage`, built from the `orbit-storage` repository;
 its Python imports remain under `orbit_storage`.
 
-**Status:** unpublished alpha. The default suite uses deterministic fake clients. No live IBM
-account, credentials, hosted environment, production support, or release readiness is implied.
+**Stability:** Alpha; the public API may change. Default tests use deterministic client doubles. An
+opt-in integration test exercises a configured IBM COS bucket with real HMAC credentials; see the
+[development guide](docs/development/README.md). Run it against the intended service before making
+provider behavior claims.
 The adapter supports Python 3.11 through 3.14; review the [changelog](CHANGELOG.md) when upgrading.
 
 ## Install and configure
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-storage -e ./orbit-storage-s3 -e ./orbit-storage-ibm
-```
+Make the storage contract and S3 adapter available alongside this package. Installation commands
+will be documented when a supported distribution is available.
 
 Create an IBM COS service credential with HMAC enabled and grant its service ID only the required
 bucket and object actions. Provide the access and secret key with Pydantic `SecretStr`, or inject
@@ -58,8 +58,9 @@ operations are not exposed by `orbit-storage.ObjectStore`.
 All five `ObjectStore` operations delegate to `orbit-storage-s3`. The IBM adapter does not fork
 its transfer or response-handling implementation. Stream uploads use the delegated adapter's
 bounded multipart buffering and incomplete-upload abort behavior. Downloads are streamed and must
-be closed by the caller using `async with`. The adapter closes the shared SDK client when
-`aclose()` is called; close does not add a separate in-flight request drain policy.
+be closed by the caller using `async with`. Shutdown delegates to the S3 adapter, which rejects new
+operations, closes open download streams, and waits for admitted operations before closing its
+shared SDK client.
 
 Consult [architecture](docs/architecture/overview.md), [operations](docs/operations/README.md),
 [security](docs/security/overview.md), and [development](docs/development/README.md) before
@@ -74,7 +75,7 @@ service-side requirements and operation support.
 ## Development checks
 
 ```bash
-python -m pip install -e ../orbit-storage -e ../orbit-storage-s3 -e '.[dev]'
+python -m pip install -e '.[dev]'
 pytest --cov=orbit_storage_ibm --cov-report=term-missing
 ruff check src tests scripts
 ruff format --check src tests scripts
@@ -84,6 +85,7 @@ python scripts/check_package.py dist
 pip-audit --skip-editable
 ```
 
-Tests use fake sessions and never require IBM credentials or live services. Passing those tests
-does not prove endpoint availability, IAM permissions, regional configuration, or compatibility
-with every IBM COS account setup. Licensed under Apache-2.0; see [LICENSE](LICENSE).
+The default tests use fake sessions and require no IBM credentials. The opt-in live test exercises
+HMAC signing and delegated object operations against one configured bucket; it does not prove
+compatibility with other regions, account policies, network configurations, or service conditions.
+Licensed under Apache-2.0; see [LICENSE](LICENSE).

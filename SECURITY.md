@@ -7,8 +7,6 @@ Do not report security vulnerabilities in public issues. Use the private
 reporting flow. Include affected versions, impact, and safe reproduction steps. Never attach HMAC
 keys, object contents, customer data, or raw authenticated requests.
 
-This adapter is an unpublished alpha and has no declared support window.
-
 ## Security boundaries
 
 The adapter sends HMAC-signed requests to the configured HTTPS endpoint. Treat endpoint, signing

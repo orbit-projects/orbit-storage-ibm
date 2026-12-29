@@ -5,15 +5,11 @@ and [security](docs/security/overview.md) guides before changing behavior. Keep 
 contracts in `orbit-storage`, shared S3-compatible transfer behavior in `orbit-storage-s3`, and
 IBM-only endpoint or credential behavior in this repository.
 
-Use Python 3.11–3.14. Check out `orbit-storage` and `orbit-storage-s3` as sibling repositories,
-then install the checkouts and development tools:
+Use Python 3.11–3.14. Make Orbit Storage and Orbit Storage S3 available from the package sources
+configured for development, then install this package's development tools.
 
-```bash
-python -m pip install -e ../orbit-storage -e ../orbit-storage-s3 -e '.[dev]'
-```
-
-Run tests with deterministic fakes. Tests must not require IBM credentials, live services, or
-billable resources. Document any caller-visible IBM behavior and update an ADR if the package
+Use deterministic fakes for default tests; the opt-in live test requires a disposable IBM COS
+bucket and scoped credentials. Document any caller-visible IBM behavior and update an ADR if the package
 boundary or authentication model changes. Include actual validation results in pull requests.
 Never commit HMAC keys, account identifiers, secret values, local environments, or build output.
 
