@@ -23,12 +23,13 @@ buffer allowance. Downloads default to 64 KiB chunks and sixteen concurrent resp
 the same allowance. A stream producer may be consumed once and cannot assume retries can replay it.
 Callers must close each returned object with `async with` or `aclose()`.
 
-The shared S3 implementation's client close does not drain all in-flight operations. Stop new
-application work and close open object streams before closing the store. Provider retry behavior
+Store shutdown delegates to `orbit-storage-s3`: it rejects new operations, closes open download
+streams, and waits for admitted operations before closing the client. Provider retry behavior
 follows aiobotocore's configured S3 adapter settings; this IBM facade does not add retries.
 
 ## Diagnostics
 
 Errors are normalized by `orbit-storage-s3`; raw SDK messages and credentials are not part of its
 public error text. Do not enable HTTP wire logging in a way that captures signed authorization
-headers, object contents, or customer metadata. No live IBM checks are run by default.
+headers, object contents, or customer metadata. The default suite does not contact IBM COS. The opt-in live test and its required identity scope are
+documented in the [development guide](../development/README.md).

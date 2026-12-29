@@ -36,9 +36,9 @@ endpoint. The bucket is assumed to exist and be accessible to the HMAC service i
 `put`, `get`, `delete`, and `list_page` delegate directly to `S3ObjectStore`. The shared adapter
 owns bounded multipart upload buffering, partial-upload abort, streamed downloads, pagination
 tokens, normalized metadata, missing-object checks, and sanitized provider errors. `IBMObjectStore`
-closes the underlying SDK client through `aclose()` and its async context manager. As in the
-underlying adapter, applications must close returned `StoredObject` streams. Store shutdown does
-not add an in-flight operation drain guarantee.
+delegates shutdown through `aclose()` and its async context manager. The shared S3 adapter rejects
+new operations, closes open download streams, and waits for admitted operations before closing the
+SDK client. Callers must still close returned `StoredObject` streams during normal operation.
 
 The adapter maps the shared bucket and key request parameters to IBM's S3-compatible API. It does
 not create or delete buckets, configure IAM policies, or expose IBM-specific retention, version,

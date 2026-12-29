@@ -19,10 +19,34 @@ python scripts/check_package.py dist
 python -m pip_audit --skip-editable
 ```
 
-The CI matrix runs these checks on Python 3.11–3.14. Tests do not require IBM credentials or live
-services. They establish adapter configuration and composition behavior, not IBM IAM policy,
-regional endpoint correctness, account compatibility, or service availability. Keep live tests
-opt-in and use a dedicated non-production bucket with synthetic content.
+The CI matrix runs these checks on Python 3.11–3.14. The default tests use fake sessions and do not
+require IBM credentials or live services. They establish adapter configuration and composition
+behavior, not IBM IAM policy, regional endpoint correctness, account compatibility, or service
+availability.
+
+## Opt-in IBM COS integration test
+
+The integration test sends real requests through the IBM HMAC signer and delegated S3 adapter. Use
+an existing, disposable bucket and an object prefix dedicated to this check. Set:
+
+| Variable | Purpose |
+| --- | --- |
+| `ORBIT_IBM_COS_TEST_ENDPOINT` | HTTPS S3-compatible endpoint for the bucket's region. |
+| `ORBIT_IBM_COS_TEST_REGION` | Signing region matching the selected endpoint. |
+| `ORBIT_IBM_COS_TEST_BUCKET` | Existing bucket dedicated to integration checks. |
+| `ORBIT_IBM_COS_TEST_PREFIX` | Object-name prefix reserved for the test. |
+| `COS_HMAC_ACCESS_KEY_ID` | HMAC access key for the service identity. |
+| `COS_HMAC_SECRET_ACCESS_KEY` | HMAC secret for the service identity. |
+
+Grant the identity only the object create, read, list, and delete actions required under the test
+scope. The test does not create or remove buckets. It writes one uniquely named object, checks its
+streamed contents and metadata, lists and deletes it, and attempts a missing-object read. Cleanup
+deletes the object after failures that occur after a successful upload. Never target production or
+shared storage.
+
+```bash
+python -m pytest -q tests/integration/test_ibm_live.py
+```
 
 ## Release readiness
 
